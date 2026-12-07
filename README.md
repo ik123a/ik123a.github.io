@@ -25,36 +25,55 @@ data-dense spec tables.
 
 Signature elements: a graph-paper substrate, fixed edge rails with a live scroll readout, a
 canvas **signal bus** (a sparse orthogonal schematic with travelling pulses — a dependency
-graph, not a particle field), a scrubbed marquee, and a film-grain overlay.
+graph, not a particle field), a pausable marquee, and a film-grain overlay.
+
+A **paper theme** (masthead toggle, persisted in `localStorage`) inverts the same system to
+bone-on-ink for readers who prefer it light. `prefers-color-scheme` is intentionally not
+auto-applied — the dossier opens dark, by design.
+
+Reference direction was gathered with the
+[Awwwards MCP](https://github.com/INSANE0777/Awwwards-mcp) server by INSANE0777
+(`search_sites` / `get_site_details` / `create_design_brief`): clean, minimal portfolio
+references (e.g. Siman Li, The Lonely Pixel, kyh.io) translated into this dossier system —
+live readouts in the hero, a spotlight that follows the pointer on work cards, and one
+clear action per section. No reference code, assets or copy were used.
 
 ## Structure
 
 Single page, seven numbered sections:
 
 ```
-00 / INDEX      hero, live stat readout, signal bus
-01 / MANIFESTO  positioning + identity plate
-02 / WORK       three featured projects
-03 / INDEX      all 25 repositories, filterable by domain
+00 / INDEX      hero, live stat readout, signal bus, live IST clock
+01 / MANIFESTO  positioning + identity plate with facts
+02 / WORK       four featured projects (VaultMind, TruePlumb, AMOS, CA-HE)
+03 / INDEX      all 30 repositories — filter by domain, free-text search, sort
 04 / STACK      spec tables grouped by discipline
-05 / SIGNAL     contribution graph + stats
-06 / CONTACT    email, GitHub, LinkedIn
+05 / SERVICES   four buildable services with pre-filled email CTAs
+06 / SIGNAL     contribution graph + stats + "Currently"
+07 / CONTACT    email (copy button), GitHub, LinkedIn
 ```
+
+Interactive extras: `Ctrl/Cmd-K` command palette (sections, featured repos, actions),
+`/` focuses repository search, pointer spotlight on work cards, paper theme toggle,
+pausable marquee, print stylesheet, and a dossier-styled `404.html`.
 
 ## Files
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Whole page. All 25 repositories are inline, so the site renders fully without JavaScript |
-| `styles.css` | Design system, layout, motion |
-| `app.js` | Preloader, reveals, signal bus, filters, counters, scroll chrome |
+| `index.html` | Whole page. All 30 repositories are inline, so the site renders fully without JavaScript |
+| `styles.css` | Design system, layout, motion, paper theme, print |
+| `app.js` | Preloader, reveals, signal bus, filters/search/sort, counters, scroll chrome, palette, theme, clocks |
 | `avatar.png` | `IK` monogram used as the identity plate |
+| `404.html` | GitHub Pages not-found page in the same system |
 
 Asset paths are relative, so the site works from any subpath.
 
 ## Accessibility and resilience
 
 - Semantic landmarks, skip link, visible focus rings, `aria-pressed` filter state
+- Command palette is a labelled dialog: focus moves in on open, returns on close, `Esc` closes,
+  arrow keys + `Enter` operate it; the marquee has a pause control
 - `prefers-reduced-motion` fully honoured — no marquee, no `requestAnimationFrame`, all
   reveal content forced visible
 - Content is visible with JavaScript disabled; reveal animations are gated behind a `js`
@@ -72,8 +91,14 @@ fallback values.
 To refresh, update in `index.html`:
 
 - headline counts — the `data-count` attributes on `#stat-repos`, `#stat-stars`, `#stat-langs`
+- filter counts — the `.filter__n` numbers, and the “Showing all N repositories” status text
 - per-repository stars — the `.repo__stars` label text
 - per-repository language — the `.repo__lang` text and the `--p` values on `.langbar`
+- per-repository freshness — the `data-updated="YYYY-MM-DD"` attribute (powers the
+  “Recently updated” sort; omit it and the card sorts last in that view)
+
+New repositories get one `.repo` card in the right domain group, matching the existing
+markup exactly — no JavaScript changes needed.
 
 ## Local preview
 

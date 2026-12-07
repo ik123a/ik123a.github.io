@@ -159,6 +159,18 @@
     var MINT     = '#5EE6C4';
 
     function build() {
+      // Palette follows the ink/paper theme toggle.
+      if (document.documentElement.getAttribute('data-theme') === 'light') {
+        INK_NODE = 'rgba(23,20,16,0.36)';
+        INK_EDGE = 'rgba(23,20,16,0.14)';
+        SIGNAL   = '#C7330D';
+        MINT     = '#0B6B52';
+      } else {
+        INK_NODE = 'rgba(242,238,230,0.34)';
+        INK_EDGE = 'rgba(242,238,230,0.10)';
+        SIGNAL   = '#FF4A1C';
+        MINT     = '#5EE6C4';
+      }
       var host = cv.parentElement;
       var rect = host.getBoundingClientRect();
       if (rect.width < 2 || rect.height < 2) return false;
@@ -295,6 +307,12 @@
         if (reduceMotion.matches) { draw(); } else { start(); }
       }, 220);
     }, { passive: true });
+
+    window.addEventListener('ik-theme', function () {
+      if (!build()) return;
+      pulses.length = 0;
+      if (reduceMotion.matches) draw();
+    });
   })();
 
   /* ------------------------------------------------------------------ *
@@ -396,7 +414,10 @@
   })();
 
   /* ------------------------------------------------------------------ *
-   * 7. REPO FILTERS
+   * 7. REPO FILTERS + SEARCH + SORT
+   * Domain filter and free-text search compose; the empty state and the
+   * live status line always describe the combined view. Pressing "/" 
+   * anywhere outside a text field jumps to search.
    * ------------------------------------------------------------------ */
   (function filters() {
     var bar    = $('.filters');
@@ -406,32 +427,130 @@
 
     var buttons = $$('.filter', bar);
     var cards   = $$('.repo', grid);
+    var search  = document.getElementById('repo-search');
+    var clearBtn = document.getElementById('repo-search-clear');
+    var sortSel = document.getElementById('repo-sort');
+    var empty   = document.getElementById('repos-empty');
+    var resetBtn = document.getElementById('repos-reset');
+    var searchWrap = search ? search.closest('.repo-search') : null;
+
+    var activeKey = 'all';
+
+    cards.forEach(function (card, i) { card.setAttribute('data-order', String(i)); });
+
+    function activeLabel() {
+      var b = bar.querySelector('.filter.is-on');
+      return b ? b.textContent.replace(/\s*\d+\s*$/, '').trim() : 'All';
+    }
+
+    function starCount(card) {
+      var s = card.querySelector('.repo__stars');
+      var m = s ? s.textContent.match(/\d+/) : null;
+      return m ? parseInt(m[0], 10) : 0;
+    }
+
+    function repoName(card) {
+      var a = card.querySelector('.repo__name a');
+      return a ? a.textContent.trim().toLowerCase() : '';
+    }
+
+    function apply() {
+      var q = search ? search.value.trim().toLowerCase() : '';
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var matchDomain = activeKey === 'all' || card.getAttribute('data-domain') === activeKey;
+        var matchSearch = !q || card.textContent.toLowerCase().indexOf(q) > -1;
+        var show = matchDomain && matchSearch;
+        card.classList.toggle('is-hidden', !show);
+        if (show) shown++;
+      });
+
+      if (clearBtn) clearBtn.hidden = !q;
+      if (searchWrap) searchWrap.classList.toggle('has-query', !!q);
+      if (empty) empty.hidden = shown !== 0;
+
+      if (status) {
+        if (q) {
+          status.textContent = 'Showing ' + shown + ' matching "' + search.value.trim() + '"' +
+            (activeKey !== 'all' ? ' in ' + activeLabel() : '');
+        } else {
+          status.textContent = activeKey === 'all'
+            ? 'Showing all ' + shown + ' repositories'
+            : 'Showing ' + shown + ' in ' + activeLabel();
+        }
+      }
+    }
+
+    function applySort(mode) {
+      var sorted = cards.slice();
+      if (mode === 'stars') {
+        sorted.sort(function (a, b) { return starCount(b) - starCount(a); });
+      } else if (mode === 'name') {
+        sorted.sort(function (a, b) {
+          var na = repoName(a), nb = repoName(b);
+          return na < nb ? -1 : (na > nb ? 1 : 0);
+        });
+      } else if (mode === 'updated') {
+        sorted.sort(function (a, b) {
+          var da = a.getAttribute('data-updated') || '';
+          var db = b.getAttribute('data-updated') || '';
+          return db < da ? -1 : (db > da ? 1 : 0);
+        });
+      } else {
+        sorted.sort(function (a, b) {
+          return parseInt(a.getAttribute('data-order'), 10) - parseInt(b.getAttribute('data-order'), 10);
+        });
+      }
+      sorted.forEach(function (card) { grid.appendChild(card); });
+    }
 
     buttons.forEach(function (btn) {
       btn.addEventListener('click', function () {
-        var key = btn.getAttribute('data-filter');
-        var shown = 0;
-
+        activeKey = btn.getAttribute('data-filter');
         buttons.forEach(function (b) {
           var on = b === btn;
           b.classList.toggle('is-on', on);
           b.setAttribute('aria-pressed', String(on));
         });
-
-        cards.forEach(function (card) {
-          var match = key === 'all' || card.getAttribute('data-domain') === key;
-          card.classList.toggle('is-hidden', !match);
-          if (match) shown++;
-        });
-
-        if (status) {
-          var label = btn.textContent.replace(/\s*\d+\s*$/, '').trim();
-          status.textContent = key === 'all'
-            ? 'Showing all ' + shown + ' repositories'
-            : 'Showing ' + shown + ' in ' + label;
-        }
+        apply();
       });
     });
+
+    if (search) search.addEventListener('input', apply);
+
+    if (clearBtn) clearBtn.addEventListener('click', function () {
+      if (!search) return;
+      search.value = '';
+      apply();
+      search.focus();
+    });
+
+    if (sortSel) sortSel.addEventListener('change', function () { applySort(sortSel.value); });
+
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      activeKey = 'all';
+      buttons.forEach(function (b, i) {
+        b.classList.toggle('is-on', i === 0);
+        b.setAttribute('aria-pressed', String(i === 0));
+      });
+      if (search) search.value = '';
+      if (sortSel) { sortSel.value = 'curated'; applySort('curated'); }
+      apply();
+      if (search) search.focus();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== '/' || !search) return;
+      var t = e.target;
+      var tag = t && t.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+      e.preventDefault();
+      search.focus();
+      if (search.select) search.select();
+    });
+
+    apply();
   })();
 
   /* ------------------------------------------------------------------ *
@@ -493,10 +612,296 @@
     }, 6000);
   })();
 
+  /* ------------------------------------------------------------------ *
+   * 9. CARD SPOTLIGHT (fine pointers only)
+   * ------------------------------------------------------------------ */
+  (function spotlight() {
+    if (reduceMotion.matches || !window.matchMedia('(pointer: fine)').matches) return;
+    document.addEventListener('pointermove', function (e) {
+      var t = e.target;
+      var card = (t && t.closest) ? t.closest('.feat, .repo') : null;
+      if (!card) return;
+      var r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    }, { passive: true });
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 10. LIVE IST CLOCKS
+   * ------------------------------------------------------------------ */
+  (function clocks() {
+    var els = $$('.js-clock');
+    if (!els.length) return;
+
+    function tick() {
+      var txt;
+      try {
+        txt = new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Kolkata',
+          hour: '2-digit', minute: '2-digit', second: '2-digit',
+          hour12: false
+        }).format(new Date()) + ' IST';
+      } catch (err) {
+        var d = new Date();
+        txt = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) +
+              ':' + ('0' + d.getSeconds()).slice(-2);
+      }
+      els.forEach(function (el) { el.textContent = txt; });
+    }
+
+    tick();
+    window.setInterval(tick, 1000);
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 11. INK / PAPER THEME TOGGLE
+   * ------------------------------------------------------------------ */
+  (function themeToggle() {
+    var btns = $$('.theme-toggle');
+    if (!btns.length) return;
+
+    function isLight() {
+      return document.documentElement.getAttribute('data-theme') === 'light';
+    }
+
+    function sync() {
+      var light = isLight();
+      btns.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(light));
+        b.setAttribute('aria-label', light ? 'Switch to ink theme' : 'Switch to paper theme');
+        var label = b.querySelector('.theme-toggle__label');
+        if (label) {
+          label.textContent = b.classList.contains('mnav__toggle')
+            ? (light ? 'Ink theme' : 'Paper theme')
+            : (light ? 'INK' : 'PAPER');
+        }
+      });
+    }
+
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var next = isLight() ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem('ik-theme', next); } catch (e) {}
+        sync();
+        window.dispatchEvent(new window.CustomEvent('ik-theme'));
+      });
+    });
+
+    sync();
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 12. MARQUEE PAUSE
+   * ------------------------------------------------------------------ */
+  (function marqueeToggle() {
+    var btn = document.getElementById('marquee-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var paused = document.body.classList.toggle('is-motion-paused');
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.textContent = paused ? 'Play motion' : 'Pause motion';
+    });
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 13. COPY EMAIL
+   * ------------------------------------------------------------------ */
+  (function copyEmail() {
+    var btn = document.getElementById('copy-email');
+    var status = document.getElementById('copy-status');
+    if (!btn) return;
+
+    function done(email) {
+      if (status) status.textContent = 'Copied — ' + email;
+    }
+
+    btn.addEventListener('click', function () {
+      var email = btn.getAttribute('data-email') || 'ishaanka111@gmail.com';
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = email;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done(email);
+        } catch (e) {
+          if (status) status.textContent = email;
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () { done(email); }, fallback);
+      } else {
+        fallback();
+      }
+    });
+  })();
+
+  /* ------------------------------------------------------------------ *
+   * 14. COMMAND PALETTE (Ctrl/Cmd-K)
+   * ------------------------------------------------------------------ */
+  (function palette() {
+    var root  = document.getElementById('palette');
+    var input = document.getElementById('palette-input');
+    var list  = document.getElementById('palette-list');
+    var openBtn = document.getElementById('palette-open');
+    if (!root || !input || !list) return;
+
+    function go(hash) {
+      close();
+      window.location.hash = hash;
+    }
+    function openUrl(url) {
+      close();
+      window.open(url, '_blank', 'noopener');
+    }
+    function clickEl(sel) {
+      var el = $(sel);
+      if (el) el.click();
+    }
+
+    var items = [
+      { label: 'Manifesto', hint: '01 · Section', run: function () { go('#manifesto'); } },
+      { label: 'Selected work', hint: '02 · Section', run: function () { go('#work'); } },
+      { label: 'Index of work — search the repos', hint: '03 · Section', run: function () { go('#index-of-work'); } },
+      { label: 'Stack', hint: '04 · Section', run: function () { go('#stack'); } },
+      { label: 'Services — what I can build', hint: '05 · Section', run: function () { go('#services'); } },
+      { label: 'Signal & currently', hint: '06 · Section', run: function () { go('#signal'); } },
+      { label: 'Contact', hint: '07 · Section', run: function () { go('#contact'); } },
+      { label: 'VaultMind', hint: 'Repo · Featured', run: function () { openUrl('https://github.com/ik123a/VaultMind'); } },
+      { label: 'TruePlumb', hint: 'Repo · Featured', run: function () { openUrl('https://github.com/ik123a/trueplumb'); } },
+      { label: 'AMOS — Autonomous Manufacturing OS', hint: 'Repo · Featured', run: function () { openUrl('https://github.com/ik123a/AMOS-Autonomous-Manufacturing-OS'); } },
+      { label: 'CA-HE', hint: 'Repo · Featured', run: function () { openUrl('https://github.com/ik123a/ca-he'); } },
+      { label: 'private_agent', hint: 'Repo · New', run: function () { openUrl('https://github.com/ik123a/private_agent'); } },
+      { label: 'othor-ai', hint: 'Repo · New', run: function () { openUrl('https://github.com/ik123a/othor-ai'); } },
+      { label: 'View GitHub profile', hint: 'Action', run: function () { openUrl('https://github.com/ik123a'); } },
+      { label: 'Email Ishaan', hint: 'Action', run: function () { close(); window.location.href = 'mailto:ishaanka111@gmail.com'; } },
+      { label: 'Copy email address', hint: 'Action', run: function () { clickEl('#copy-email'); close(); } },
+      { label: 'Toggle ink / paper theme', hint: 'Action', run: function () { clickEl('.masthead .theme-toggle'); close(); } },
+      { label: 'Pause or play marquee motion', hint: 'Action', run: function () { clickEl('#marquee-toggle'); close(); } }
+    ];
+
+    var current = items.slice();
+    var active = 0;
+    var lastFocus = null;
+
+    function render() {
+      list.innerHTML = '';
+      if (!current.length) {
+        var li = document.createElement('li');
+        li.className = 'palette__empty';
+        li.textContent = 'Nothing matches — try “work”, “stack” or “trueplumb”.';
+        list.appendChild(li);
+        return;
+      }
+      if (active < 0) active = 0;
+      if (active > current.length - 1) active = current.length - 1;
+
+      current.forEach(function (item, i) {
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'palette__item' + (i === active ? ' is-active' : '');
+        b.setAttribute('role', 'option');
+        b.setAttribute('aria-selected', String(i === active));
+        var name = document.createElement('span');
+        name.textContent = item.label;
+        var hint = document.createElement('span');
+        hint.className = 'mono';
+        hint.textContent = item.hint;
+        b.appendChild(name);
+        b.appendChild(hint);
+        b.addEventListener('mouseenter', function () {
+          if (active !== i) { active = i; render(); }
+        });
+        b.addEventListener('click', function () { item.run(); });
+        li.appendChild(b);
+        list.appendChild(li);
+      });
+    }
+
+    function filter() {
+      var q = input.value.trim().toLowerCase();
+      current = q
+        ? items.filter(function (it) { return (it.label + ' ' + it.hint).toLowerCase().indexOf(q) > -1; })
+        : items.slice();
+      active = 0;
+      render();
+    }
+
+    function open() {
+      if (!root.hidden) return;
+      lastFocus = document.activeElement;
+      root.hidden = false;
+      document.body.classList.add('is-locked');
+      input.value = '';
+      filter();
+      input.focus();
+      if (input.select) input.select();
+    }
+
+    function close() {
+      if (root.hidden) return;
+      root.hidden = true;
+      document.body.classList.remove('is-locked');
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      else if (openBtn) openBtn.focus();
+    }
+
+    if (openBtn) openBtn.addEventListener('click', open);
+
+    input.addEventListener('input', filter);
+
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (current.length) { active = Math.min(active + 1, current.length - 1); render(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (current.length) { active = Math.max(active - 1, 0); render(); }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (current[active]) current[active].run();
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        close();
+      }
+    });
+
+    root.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-palette-close')) close();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        if (root.hidden) open(); else close();
+      } else if (e.key === 'Escape' && !root.hidden) {
+        close();
+      } else if (e.key === 'Tab' && !root.hidden) {
+        var panel = root.querySelector('.palette__panel');
+        if (panel && !panel.contains(document.activeElement)) {
+          e.preventDefault();
+          input.focus();
+        }
+      }
+    });
+
+    render();
+  })();
+
   /* Repository metadata is curated into the markup rather than fetched at
      runtime: the unauthenticated GitHub API allows only 60 requests per hour
      per IP, so a static site would 403 for most visitors and the headline
      numbers would flip between live and fallback values. To refresh, update
-     the data-count attributes and the per-card star labels in index.html. */
+     in index.html: the data-count attributes, the filter counts, the
+     per-card star labels, the language text and --p values, and each
+     card's data-updated date (used by the "Recently updated" sort). */
 
 })();

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ishaan Kumar — AI Systems Engineer</title>
-<meta name="description" content="Ishaan Kumar builds the trust layer for AI agents — sandboxed execution, policy engines and deterministic tests that make autonomous systems governable. 25 open-source projects across agent safety, ML infrastructure and systems engineering.">
+<meta name="description" content="Ishaan Kumar builds the trust layer for AI agents — sandboxed execution, policy engines and deterministic tests that make autonomous systems governable. 30 public repositories across agent safety, ML infrastructure and systems engineering.">
 <meta name="author" content="Ishaan Kumar">
 <meta name="theme-color" content="#0A0A0C">
 <meta name="color-scheme" content="dark">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="styles.css">
 
-<script>document.documentElement.className += ' js';</script>
+<script>document.documentElement.className += ' js';try{var t=localStorage.getItem('ik-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 
 <script type="application/ld+json">
 {
@@ -58,6 +58,7 @@
   <span class="rail__mark" data-rail="04">04</span>
   <span class="rail__mark" data-rail="05">05</span>
   <span class="rail__mark" data-rail="06">06</span>
+  <span class="rail__mark" data-rail="07">07</span>
 </aside>
 <aside class="rail rail--right" aria-hidden="true">
   <span class="rail__label" id="scroll-pct">000</span>
@@ -83,9 +84,16 @@
       <a href="#work">Work</a>
       <a href="#index-of-work">Index</a>
       <a href="#stack">Stack</a>
+      <a href="#services">Services</a>
       <a href="#signal">Signal</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="iconbtn" id="palette-open" type="button" aria-haspopup="dialog" aria-label="Open search and navigation (Control K)" title="Search — Ctrl K">
+      <span aria-hidden="true">&#8984;K</span>
+    </button>
+    <button class="iconbtn theme-toggle" type="button" aria-pressed="false" aria-label="Switch to paper theme" title="Toggle ink / paper theme">
+      <span class="theme-toggle__label" aria-hidden="true">PAPER</span>
+    </button>
     <a class="btn btn--ghost btn--sm" href="https://github.com/ik123a" target="_blank" rel="noopener noreferrer">
       GitHub
       <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -102,9 +110,13 @@
   <a href="#work">Work</a>
   <a href="#index-of-work">Index</a>
   <a href="#stack">Stack</a>
+  <a href="#services">Services</a>
   <a href="#signal">Signal</a>
   <a href="#contact">Contact</a>
   <a href="https://github.com/ik123a" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <button class="mnav__toggle theme-toggle" type="button" aria-pressed="false" aria-label="Switch to paper theme">
+    <span class="theme-toggle__label" aria-hidden="true">Paper theme</span>
+  </button>
 </nav>
 
 <main>
@@ -137,9 +149,16 @@
           <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
         </a>
       </div>
+
+      <p class="hero__status reveal" data-d="6">
+        <span class="status-dot" aria-hidden="true"></span>
+        Open to AI-systems roles &amp; freelance builds
+        <span class="hero__status-sep" aria-hidden="true">&middot;</span>
+        Greater Noida — <span class="js-clock">--:--:-- IST</span>
+      </p>
     </div>
 
-    <div class="hero__viz reveal" data-d="6">
+    <div class="hero__viz reveal" data-d="7">
       <canvas id="signal-bus" class="signal-bus" aria-hidden="true"></canvas>
       <div class="hero__readout" aria-hidden="true">
         <div class="ro"><span class="ro__k">GATEWAY</span><span class="ro__v">ONLINE</span></div>
@@ -153,7 +172,7 @@
   <dl class="readout readout--hero" aria-label="At a glance">
     <div class="readout__cell">
       <dt>Public repos</dt>
-      <dd><span data-count="25" id="stat-repos">25</span></dd>
+      <dd><span data-count="30" id="stat-repos">30</span></dd>
     </div>
     <div class="readout__cell">
       <dt>Stars earned</dt>
@@ -196,7 +215,7 @@
         <p>
           Before that: C++ anomaly engines, Rust cryptography, edge ML on industrial OPC-UA buses,
           real-time collaborative editors, and a great many notebooks that turned into systems.
-          Twenty-five public repositories — most of them built to find out whether an idea
+          Thirty public repositories — most of them built to find out whether an idea
           survives contact with production.
         </p>
         <p class="pullquote">
@@ -214,10 +233,20 @@
           <span class="mono">SUBJ. 001</span>
           <span>Ishaan Kumar — BCA, Bennett University. AI &amp; Machine Learning.</span>
         </figcaption>
+        <dl class="plate__facts">
+          <div><dt>Education</dt><dd>Bennett University — BCA (AI &amp; ML), &rsquo;24&ndash;&rsquo;28</dd></div>
+          <div><dt>Location</dt><dd>Greater Noida, India · Remote worldwide</dd></div>
+          <div><dt>Focus</dt><dd>Agent safety · ML infrastructure · Systems</dd></div>
+          <div><dt>Status</dt><dd>Open to roles &amp; freelance builds</dd></div>
+        </dl>
       </figure>
     </div>
   </div>
 </section>
+
+<div class="marquee-tools">
+  <button class="marquee-toggle mono" id="marquee-toggle" type="button" aria-pressed="false">Pause motion</button>
+</div>
 
 <div class="marquee" aria-hidden="true">
   <div class="marquee__track">
@@ -259,9 +288,34 @@
         </div>
       </article>
 
-      <article class="feat reveal" data-d="1" data-domain="systems">
+      <article class="feat feat--wide reveal" data-domain="safety">
         <div class="feat__top">
           <span class="feat__no mono">W/02</span>
+          <span class="tag tag--safety">Agent safety &amp; trust</span>
+        </div>
+        <h3 class="feat__title">TruePlumb</h3>
+        <p class="feat__desc">
+          Is your agent guardrail actually working? TruePlumb is a vendor-neutral
+          conformance testbed for AI agent safety controls. Point it at a guardrail,
+          MCP firewall, memory defence or policy engine and it runs a versioned,
+          adversarially-constructed attack corpus through it — reporting what actually
+          gets caught, with confidence intervals and a minimal counterexample for
+          every failure. It tests the defenders, not the agents.
+        </p>
+        <p class="feat__claim">Judge-free verification &middot; Adversarial corpus &middot; False-positive rates &middot; Minimal counterexamples</p>
+        <div class="feat__foot">
+          <span class="langbar" style="--p:100" aria-hidden="true"><i></i></span>
+          <span class="mono feat__lang">Python 100%</span>
+          <a class="feat__link" href="https://github.com/ik123a/trueplumb" target="_blank" rel="noopener noreferrer">
+            Source
+            <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <article class="feat reveal" data-d="1" data-domain="systems">
+        <div class="feat__top">
+          <span class="feat__no mono">W/03</span>
           <span class="tag tag--systems">Systems &amp; infra</span>
         </div>
         <h3 class="feat__title">AMOS</h3>
@@ -284,7 +338,7 @@
 
       <article class="feat reveal" data-d="2" data-domain="crypto">
         <div class="feat__top">
-          <span class="feat__no mono">W/03</span>
+          <span class="feat__no mono">W/04</span>
           <span class="tag tag--crypto">Crypto &amp; security</span>
         </div>
         <h3 class="feat__title">CA-HE</h3>
@@ -318,25 +372,44 @@
     </div>
     <p class="seclead">
       Every public repository, sorted by what a system does rather than what language it is
-      written in. Twenty-three projects and two meta repositories.
+      written in. Twenty-eight projects and two meta repositories — 30 in total.
+      Search it, filter it, or press <span class="kbd-inline">/</span> to jump straight to search.
     </p>
 
     <div class="filters" role="group" aria-label="Filter repositories by domain">
-      <button class="filter is-on" type="button" data-filter="all" aria-pressed="true">All <span class="filter__n">25</span></button>
-      <button class="filter" type="button" data-filter="safety" aria-pressed="false">Agent safety <span class="filter__n">4</span></button>
+      <button class="filter is-on" type="button" data-filter="all" aria-pressed="true">All <span class="filter__n">30</span></button>
+      <button class="filter" type="button" data-filter="safety" aria-pressed="false">Agent safety <span class="filter__n">6</span></button>
       <button class="filter" type="button" data-filter="crypto" aria-pressed="false">Crypto <span class="filter__n">2</span></button>
-      <button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems <span class="filter__n">3</span></button>
+      <button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems <span class="filter__n">4</span></button>
       <button class="filter" type="button" data-filter="immersive" aria-pressed="false">Immersive <span class="filter__n">5</span></button>
-      <button class="filter" type="button" data-filter="ml" aria-pressed="false">ML &amp; vision <span class="filter__n">4</span></button>
+      <button class="filter" type="button" data-filter="ml" aria-pressed="false">ML &amp; vision <span class="filter__n">5</span></button>
       <button class="filter" type="button" data-filter="automation" aria-pressed="false">Automation <span class="filter__n">3</span></button>
-      <button class="filter" type="button" data-filter="apps" aria-pressed="false">Apps <span class="filter__n">4</span></button>
+      <button class="filter" type="button" data-filter="apps" aria-pressed="false">Apps <span class="filter__n">5</span></button>
     </div>
 
-    <p class="filters__status mono" id="filter-status" role="status" aria-live="polite">Showing all 25 repositories</p>
+    <div class="index-tools">
+      <div class="repo-search">
+        <label class="sr-only" for="repo-search">Search repositories by name, language or keyword</label>
+        <input id="repo-search" type="search" placeholder="Search name, language, keyword&hellip;" autocomplete="off" spellcheck="false" />
+        <kbd aria-hidden="true">/</kbd>
+        <button class="repo-search__clear mono" id="repo-search-clear" type="button" hidden>Clear</button>
+      </div>
+      <div class="repo-sort">
+        <label class="mono" for="repo-sort">Sort</label>
+        <select id="repo-sort">
+          <option value="curated" selected>Curated</option>
+          <option value="stars">Stars &darr;</option>
+          <option value="name">Name A&ndash;Z</option>
+          <option value="updated">Recently updated</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="filters__status mono" id="filter-status" role="status" aria-live="polite">Showing all 30 repositories</p>
 
     <div class="repos" id="repos">
 
-      <article class="repo" data-domain="safety">
+      <article class="repo" data-domain="safety" data-updated="2026-11-07">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/VaultMind" target="_blank" rel="noopener noreferrer">VaultMind</a></h4>
           <span class="tag tag--safety">Safety</span>
@@ -349,7 +422,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="safety">
+      <article class="repo" data-domain="safety" data-updated="2026-10-31">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/agenttest" target="_blank" rel="noopener noreferrer">agenttest</a></h4>
           <span class="tag tag--safety">Safety</span>
@@ -362,7 +435,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="safety">
+      <article class="repo" data-domain="safety" data-updated="2026-11-09">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/logpolicysmith" target="_blank" rel="noopener noreferrer">logpolicysmith</a></h4>
           <span class="tag tag--safety">Safety</span>
@@ -375,7 +448,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="safety">
+      <article class="repo" data-domain="safety" data-updated="2026-11-07">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/Kairon" target="_blank" rel="noopener noreferrer">Kairon</a></h4>
           <span class="tag tag--safety">Safety</span>
@@ -388,7 +461,33 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="crypto">
+      <article class="repo" data-domain="safety" data-updated="2026-11-14">
+        <div class="repo__head">
+          <h4 class="repo__name"><a href="https://github.com/ik123a/trueplumb" target="_blank" rel="noopener noreferrer">trueplumb</a></h4>
+          <span class="tag tag--safety">Safety</span>
+        </div>
+        <p class="repo__desc">Vendor-neutral conformance testbed for AI agent safety controls — runs a versioned adversarial corpus through any guardrail or policy engine and reports what actually gets caught, with false-positive rates and minimal counterexamples.</p>
+        <div class="repo__foot">
+          <span class="langbar" style="--p:100" aria-hidden="true"><i></i></span>
+          <span class="mono repo__lang">Python 100%</span>
+          <span class="repo__stars mono" data-stars="trueplumb">&star; 0</span>
+        </div>
+      </article>
+
+      <article class="repo" data-domain="safety" data-updated="2026-12-06">
+        <div class="repo__head">
+          <h4 class="repo__name"><a href="https://github.com/ik123a/private_agent" target="_blank" rel="noopener noreferrer">private_agent</a></h4>
+          <span class="tag tag--safety">Safety</span>
+        </div>
+        <p class="repo__desc">A local-first AI agent workspace — FastAPI and SQLite with durable runs, model routing, tool approvals, MCP servers and local memory. Runs fully locally with Ollama; nothing has to leave the machine.</p>
+        <div class="repo__foot">
+          <span class="langbar langbar--multi" aria-hidden="true"><i style="--p:63"></i><i style="--p:16"></i><i style="--p:8"></i></span>
+          <span class="mono repo__lang">Python 63% / JavaScript 16%</span>
+          <span class="repo__stars mono" data-stars="private_agent">&star; 0</span>
+        </div>
+      </article>
+
+      <article class="repo" data-domain="crypto" data-updated="2026-11-09">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/ca-he" target="_blank" rel="noopener noreferrer">ca-he</a></h4>
           <span class="tag tag--crypto">Crypto</span>
@@ -401,7 +500,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="crypto">
+      <article class="repo" data-domain="crypto" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/routellm-gateway" target="_blank" rel="noopener noreferrer">routellm-gateway</a></h4>
           <span class="tag tag--crypto">Crypto</span>
@@ -414,7 +513,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="systems">
+      <article class="repo" data-domain="systems" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/AMOS-Autonomous-Manufacturing-OS" target="_blank" rel="noopener noreferrer">AMOS</a></h4>
           <span class="tag tag--systems">Systems</span>
@@ -427,7 +526,20 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="systems">
+      <article class="repo" data-domain="systems" data-updated="2026-11-10">
+        <div class="repo__head">
+          <h4 class="repo__name"><a href="https://github.com/ik123a/coldchain-platform" target="_blank" rel="noopener noreferrer">coldchain-platform</a></h4>
+          <span class="tag tag--systems">Systems</span>
+        </div>
+        <p class="repo__desc">ColdChain Rescue — a live digital twin for cold-chain logistics (Bennett BCA capstone). It detects temperature excursions while a vehicle is moving, explains the cause, and drives a verified recovery instead of reporting the loss after delivery.</p>
+        <div class="repo__foot">
+          <span class="langbar langbar--multi" aria-hidden="true"><i style="--p:60"></i><i style="--p:34"></i></span>
+          <span class="mono repo__lang">Python 60% / TypeScript 34%</span>
+          <span class="repo__stars mono" data-stars="coldchain-platform">&star; 0</span>
+        </div>
+      </article>
+
+      <article class="repo" data-domain="systems" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/speculor" target="_blank" rel="noopener noreferrer">speculor</a></h4>
           <span class="tag tag--systems">Systems</span>
@@ -440,7 +552,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="systems">
+      <article class="repo" data-domain="systems" data-updated="2026-11-09">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/fusion" target="_blank" rel="noopener noreferrer">fusion</a></h4>
           <span class="tag tag--systems">Systems</span>
@@ -453,7 +565,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="immersive">
+      <article class="repo" data-domain="immersive" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/nexus-mall" target="_blank" rel="noopener noreferrer">nexus-mall</a></h4>
           <span class="tag tag--immersive">Immersive</span>
@@ -466,7 +578,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="immersive">
+      <article class="repo" data-domain="immersive" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/Will-It-Expire" target="_blank" rel="noopener noreferrer">Will-It-Expire</a></h4>
           <span class="tag tag--immersive">Immersive</span>
@@ -479,7 +591,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="immersive">
+      <article class="repo" data-domain="immersive" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/CogniTwin" target="_blank" rel="noopener noreferrer">CogniTwin</a></h4>
           <span class="tag tag--immersive">Immersive</span>
@@ -492,7 +604,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="immersive">
+      <article class="repo" data-domain="immersive" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/sonora-ai" target="_blank" rel="noopener noreferrer">sonora-ai</a></h4>
           <span class="tag tag--immersive">Immersive</span>
@@ -505,7 +617,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="immersive">
+      <article class="repo" data-domain="immersive" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/guigazer" target="_blank" rel="noopener noreferrer">guigazer</a></h4>
           <span class="tag tag--immersive">Immersive</span>
@@ -518,7 +630,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="ml">
+      <article class="repo" data-domain="ml" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/rsna-pneumonia-detection-challenge" target="_blank" rel="noopener noreferrer">rsna-pneumonia-detection</a></h4>
           <span class="tag tag--ml">ML &amp; vision</span>
@@ -531,7 +643,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="ml">
+      <article class="repo" data-domain="ml" data-updated="2026-11-09">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/deepfake-detection" target="_blank" rel="noopener noreferrer">deepfake-detection</a></h4>
           <span class="tag tag--ml">ML &amp; vision</span>
@@ -544,7 +656,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="ml">
+      <article class="repo" data-domain="ml" data-updated="2026-11-09">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/resnet50-transfer-learning-cifar" target="_blank" rel="noopener noreferrer">resnet50-transfer-learning-cifar</a></h4>
           <span class="tag tag--ml">ML &amp; vision</span>
@@ -557,7 +669,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="ml">
+      <article class="repo" data-domain="ml" data-updated="2026-09-26">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/ai-trading-pipeline" target="_blank" rel="noopener noreferrer">ai-trading-pipeline</a></h4>
           <span class="tag tag--ml">ML &amp; vision</span>
@@ -570,7 +682,20 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="automation">
+      <article class="repo" data-domain="ml" data-updated="2026-12-04">
+        <div class="repo__head">
+          <h4 class="repo__name"><a href="https://github.com/ik123a/othor-ai" target="_blank" rel="noopener noreferrer">othor-ai</a></h4>
+          <span class="tag tag--ml">ML &amp; vision</span>
+        </div>
+        <p class="repo__desc">Business intelligence as analytic tradecraft — a self-hostable nightly batch that compiles a typed business model into SQL, runs statistical detectors with false-discovery-rate control, and emits a ranked, provenance-linked Morning Brief. Every number computed, none generated.</p>
+        <div class="repo__foot">
+          <span class="langbar langbar--multi" aria-hidden="true"><i style="--p:83"></i><i style="--p:11"></i></span>
+          <span class="mono repo__lang">Python 83% / HTML 11%</span>
+          <span class="repo__stars mono" data-stars="othor-ai">&star; 0</span>
+        </div>
+      </article>
+
+      <article class="repo" data-domain="automation" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/tv-trade" target="_blank" rel="noopener noreferrer">tv-trade</a></h4>
           <span class="tag tag--automation">Automation</span>
@@ -583,7 +708,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="automation">
+      <article class="repo" data-domain="automation" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/leetcode-nvidia-auto" target="_blank" rel="noopener noreferrer">leetcode-nvidia-auto</a></h4>
           <span class="tag tag--automation">Automation</span>
@@ -596,7 +721,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="automation">
+      <article class="repo" data-domain="automation" data-updated="2026-11-10">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/gfg-nvidia-auto" target="_blank" rel="noopener noreferrer">gfg-nvidia-auto</a></h4>
           <span class="tag tag--automation">Automation</span>
@@ -609,7 +734,7 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="apps">
+      <article class="repo" data-domain="apps" data-updated="2026-11-09">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/Zipwash" target="_blank" rel="noopener noreferrer">Zipwash</a></h4>
           <span class="tag tag--apps">Apps</span>
@@ -622,7 +747,20 @@
         </div>
       </article>
 
-      <article class="repo" data-domain="apps">
+      <article class="repo" data-domain="apps" data-updated="2026-11-30">
+        <div class="repo__head">
+          <h4 class="repo__name"><a href="https://github.com/ik123a/Rankace" target="_blank" rel="noopener noreferrer">Rankace</a></h4>
+          <span class="tag tag--apps">Apps</span>
+        </div>
+        <p class="repo__desc">SEO intelligence and search-visibility platform — a robots-compliant crawler with SSRF defences that audits technical foundations, classifies intent, maps competitor topic gaps, and produces a prioritised, explainable growth roadmap.</p>
+        <div class="repo__foot">
+          <span class="langbar langbar--multi" aria-hidden="true"><i style="--p:30"></i><i style="--p:25"></i><i style="--p:20"></i></span>
+          <span class="mono repo__lang">JavaScript 30% / TypeScript 25%</span>
+          <span class="repo__stars mono" data-stars="Rankace">&star; 0</span>
+        </div>
+      </article>
+
+      <article class="repo" data-domain="apps" data-updated="2026-11-07">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/wells-fargo-task-2" target="_blank" rel="noopener noreferrer">wells-fargo-task-2</a></h4>
           <span class="tag tag--apps">Apps</span>
@@ -635,7 +773,7 @@
         </div>
       </article>
 
-      <article class="repo is-meta" data-domain="apps">
+      <article class="repo is-meta" data-domain="apps" data-updated="2026-12-07">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://ik123a.github.io/" target="_blank" rel="noopener noreferrer">ik123a.github.io</a></h4>
           <span class="tag tag--meta">Meta</span>
@@ -648,7 +786,7 @@
         </div>
       </article>
 
-      <article class="repo is-meta" data-domain="apps">
+      <article class="repo is-meta" data-domain="apps" data-updated="2026-12-07">
         <div class="repo__head">
           <h4 class="repo__name"><a href="https://github.com/ik123a/ik123a" target="_blank" rel="noopener noreferrer">ik123a</a></h4>
           <span class="tag tag--meta">Meta</span>
@@ -661,6 +799,11 @@
         </div>
       </article>
 
+    </div>
+
+    <div class="repos-empty" id="repos-empty" hidden>
+      <p>No repositories match that search in this view.</p>
+      <button class="btn btn--ghost btn--sm" id="repos-reset" type="button">Reset search &amp; filters</button>
     </div>
 
     <p class="index__foot">
@@ -778,11 +921,79 @@
   </div>
 </section>
 
-<!-- 05 / SIGNAL -->
-<section class="sec" id="signal" data-sec="05">
+<!-- 05 / SERVICES -->
+<section class="sec" id="services" data-sec="05">
   <div class="wrap">
     <div class="sechead">
-      <span class="sec-idx">05</span><span class="sec-slash">/</span><span class="sec-name">Signal</span>
+      <span class="sec-idx">05</span><span class="sec-slash">/</span><span class="sec-name">Services</span>
+      <i class="sec-rule" aria-hidden="true"></i>
+    </div>
+    <p class="seclead">
+      What I can build for you. Four kinds of work, each one already shipped in
+      production-grade form in the repositories above — bring the problem, leave with the system.
+    </p>
+
+    <div class="services">
+      <article class="service reveal">
+        <div class="service__head"><span class="mono service__no">S/01</span><span class="tag tag--safety">Agent safety</span></div>
+        <h3 class="service__name">Agent safety &amp; policy</h3>
+        <p class="service__desc">Gateways and policy engines that keep agents inside the boundary you drew — before a tool call, not after an incident.</p>
+        <ul class="service__items">
+          <li>MCP gateway with tool-call approval &amp; RBAC</li>
+          <li>Policy-as-code from behaviour logs (OPA / CEL)</li>
+          <li>Supply-chain authority tracing</li>
+        </ul>
+        <a class="service__link" href="mailto:ishaanka111@gmail.com?subject=Agent%20safety%20%26%20policy%20build">Discuss a build
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </article>
+
+      <article class="service reveal" data-d="1">
+        <div class="service__head"><span class="mono service__no">S/02</span><span class="tag tag--safety">Agent safety</span></div>
+        <h3 class="service__name">Sandboxed execution &amp; evals</h3>
+        <p class="service__desc">Run untrusted code contained, and make non-deterministic agents reproducible on demand — pytest for agents, guardrails included.</p>
+        <ul class="service__items">
+          <li>Sandbox runner with policy attached</li>
+          <li>Deterministic agent test harnesses</li>
+          <li>Conformance testing of guardrails</li>
+        </ul>
+        <a class="service__link" href="mailto:ishaanka111@gmail.com?subject=Sandboxed%20execution%20%26%20evals">Discuss a build
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </article>
+
+      <article class="service reveal">
+        <div class="service__head"><span class="mono service__no">S/03</span><span class="tag tag--systems">Systems</span></div>
+        <h3 class="service__name">Edge ML &amp; industrial systems</h3>
+        <p class="service__desc">Edge agents on real plant equipment — OPC-UA and Modbus-TCP in, anomaly detection and a live dashboard out, no rip-and-replace.</p>
+        <ul class="service__items">
+          <li>Rust edge agent → MQTT → FastAPI services</li>
+          <li>PyTorch autoencoders &amp; streaming anomaly engines</li>
+          <li>Digital twins with operator-in-the-loop recovery</li>
+        </ul>
+        <a class="service__link" href="mailto:ishaanka111@gmail.com?subject=Edge%20ML%20%2F%20industrial%20system">Discuss a build
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </article>
+
+      <article class="service reveal" data-d="1">
+        <div class="service__head"><span class="mono service__no">S/04</span><span class="tag tag--immersive">Web &amp; realtime</span></div>
+        <h3 class="service__name">Realtime &amp; immersive web</h3>
+        <p class="service__desc">Collaborative editors, 3D product experiences and local-first desktop apps — interfaces that feel alive without leaking your data.</p>
+        <ul class="service__items">
+          <li>Next.js / React realtime apps with CRDT sync</li>
+          <li>Three.js product visualisation &amp; 3D scenes</li>
+          <li>Tauri local-first applications</li>
+        </ul>
+        <a class="service__link" href="mailto:ishaanka111@gmail.com?subject=Realtime%20%2F%20immersive%20web%20app">Discuss a build
+          <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 9.5 9 3M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 06 / SIGNAL -->
+<section class="sec" id="signal" data-sec="06">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="sec-idx">06</span><span class="sec-slash">/</span><span class="sec-name">Signal</span>
       <i class="sec-rule" aria-hidden="true"></i>
     </div>
 
@@ -793,7 +1004,7 @@
           <span class="mono" id="signal-note">ik123a &middot; trailing year</span>
         </div>
         <div class="signal__imgwrap" id="chart-wrap">
-          <img id="chart" src="https://ghchart.rshah.org/00ff41/ik123a" alt="GitHub contribution graph for ik123a" loading="lazy" decoding="async">
+          <img id="chart" src="https://ghchart.rshah.org/ff4a1c/ik123a" alt="GitHub contribution graph for ik123a" loading="lazy" decoding="async">
           <div class="signal__fallback" id="chart-fallback" hidden aria-hidden="true"></div>
         </div>
       </div>
@@ -801,7 +1012,7 @@
       <dl class="readout readout--signal">
         <div class="readout__cell">
           <dt>Public repos</dt>
-          <dd><span data-count="25">25</span></dd>
+          <dd><span data-count="30">30</span></dd>
         </div>
         <div class="readout__cell">
           <dt>Stars</dt>
@@ -817,14 +1028,38 @@
         </div>
       </dl>
     </div>
+
+    <div class="now reveal">
+      <div class="now__head">
+        <h3 class="now__title">Currently</h3>
+        <span class="mono now__note">Refreshed from public GitHub · Dec 2026</span>
+      </div>
+      <ul class="now__list">
+        <li>
+          <span class="mono now__k">Building</span>
+          <a href="https://github.com/ik123a/private_agent" target="_blank" rel="noopener noreferrer">private_agent</a>
+          <span class="now__desc">Local-first agent workspace with tool approvals, model routing and MCP servers.</span>
+        </li>
+        <li>
+          <span class="mono now__k">Testing</span>
+          <a href="https://github.com/ik123a/trueplumb" target="_blank" rel="noopener noreferrer">trueplumb</a>
+          <span class="now__desc">Conformance testbed that measures whether agent guardrails actually work.</span>
+        </li>
+        <li>
+          <span class="mono now__k">Exploring</span>
+          <a href="https://github.com/ik123a/othor-ai" target="_blank" rel="noopener noreferrer">othor-ai</a>
+          <span class="now__desc">Deterministic signal analysis that shows owners what their numbers aren&rsquo;t telling them.</span>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<!-- 06 / CONTACT -->
-<section class="sec sec--contact" id="contact" data-sec="06">
+<!-- 07 / CONTACT -->
+<section class="sec sec--contact" id="contact" data-sec="07">
   <div class="wrap">
     <div class="sechead">
-      <span class="sec-idx">06</span><span class="sec-slash">/</span><span class="sec-name">Contact</span>
+      <span class="sec-idx">07</span><span class="sec-slash">/</span><span class="sec-name">Contact</span>
       <i class="sec-rule" aria-hidden="true"></i>
     </div>
 
@@ -856,6 +1091,12 @@
         </a>
       </li>
     </ul>
+
+    <div class="contact__actions reveal">
+      <button class="btn btn--ghost btn--sm" id="copy-email" type="button" data-email="ishaanka111@gmail.com">Copy email address</button>
+      <span class="contact__copystatus mono" id="copy-status" role="status" aria-live="polite"></span>
+      <span class="contact__note mono">Greater Noida, India — <span class="js-clock">--:--:-- IST</span> · Email is the fastest way to reach me.</span>
+    </div>
   </div>
 </section>
 
@@ -874,11 +1115,24 @@
       <a href="#manifesto">Manifesto</a>
       <a href="#work">Work</a>
       <a href="#index-of-work">Index</a>
+      <a href="#services">Services</a>
       <a href="#contact">Contact</a>
+      <a href="#hero">Top &uarr;</a>
     </nav>
+    <span class="foot__hint mono">Ctrl K — search &amp; jump</span>
     <span class="foot__copy">&copy; 2026 Ishaan Kumar</span>
   </div>
 </footer>
+
+<div class="palette" id="palette" hidden>
+  <div class="palette__backdrop" data-palette-close aria-hidden="true"></div>
+  <div class="palette__panel" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+    <p class="palette__title mono" id="palette-title">Jump to&hellip;</p>
+    <input class="palette__input" id="palette-input" type="text" placeholder="Sections, projects, actions&hellip;" aria-label="Search sections, projects and actions" autocomplete="off" spellcheck="false" />
+    <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results"></ul>
+    <p class="palette__hint mono">&uarr;&darr; navigate &middot; &#9166; open &middot; esc close</p>
+  </div>
+</div>
 
 <script src="app.js" defer></script>
 </body>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>404 — Signal lost · Ishaan Kumar</title>
+<meta name="description" content="That page is not in the dossier. Head back to the index.">
+<meta name="theme-color" content="#0A0A0C">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0C'/%3E%3Cpath d='M8 23 16 8l8 15' fill='none' stroke='%23F2EEE6' stroke-width='2.4'/%3E%3Cpath d='M12.5 18h7' stroke='%23FF4A1C' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .lost { min-height: 100svh; display: grid; place-items: center; padding: 40px var(--gutter); position: relative; z-index: 2; }
+  .lost__in { max-width: 720px; }
+  .lost__code { font-size: clamp(4rem, 14vw, 9rem); line-height: 0.85; letter-spacing: -0.05em; font-variation-settings: 'wdth' 112, 'wght' 700; text-transform: uppercase; margin: 0 0 24px; }
+  .lost__code em { color: var(--signal); font-style: normal; }
+  .lost p { color: var(--paper-2); max-width: 48ch; margin-bottom: 34px; }
+  .lost__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+<div class="grid-substrate" aria-hidden="true"></div>
+<main class="lost">
+  <div class="lost__in">
+    <p class="mono" style="color:var(--signal);margin-bottom:18px;">ERR / ROUTE NOT FOUND</p>
+    <h1 class="lost__code">404<em>.</em></h1>
+    <p>Signal lost — that page is not in the dossier. The index of work, the manifesto and the contact channels are all one jump away.</p>
+    <div class="lost__actions">
+      <a class="btn btn--primary" href="./">Back to the dossier</a>
+      <a class="btn btn--ghost" href="./#index-of-work">Search the index</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>
