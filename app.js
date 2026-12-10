@@ -791,6 +791,24 @@
     var active = 0;
     var lastFocus = null;
 
+    // The textbox owns keyboard focus; aria-activedescendant exposes the current
+    // listbox option without making every result a separate tab stop.
+    function syncActive(scroll) {
+      var options = $$('.palette__item', list);
+      var selected = options[active];
+      options.forEach(function (option, i) {
+        option.classList.toggle('is-active', i === active);
+        option.setAttribute('aria-selected', String(i === active));
+      });
+      if (selected) {
+        input.setAttribute('aria-activedescendant', selected.id);
+        if (scroll) selected.scrollIntoView({ block: 'nearest' });
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+      input.setAttribute('aria-expanded', String(!root.hidden && !!selected));
+    }
+
     function render() {
       list.innerHTML = '';
       if (!current.length) {
@@ -798,6 +816,7 @@
         li.className = 'palette__empty';
         li.textContent = 'Nothing matches — try “work”, “stack” or “trueplumb”.';
         list.appendChild(li);
+        syncActive(false);
         return;
       }
       if (active < 0) active = 0;
@@ -807,9 +826,10 @@
         var li = document.createElement('li');
         var b = document.createElement('button');
         b.type = 'button';
-        b.className = 'palette__item' + (i === active ? ' is-active' : '');
+        b.className = 'palette__item';
+        b.id = 'palette-option-' + i;
+        b.tabIndex = -1;
         b.setAttribute('role', 'option');
-        b.setAttribute('aria-selected', String(i === active));
         var name = document.createElement('span');
         name.textContent = item.label;
         var hint = document.createElement('span');
@@ -818,12 +838,14 @@
         b.appendChild(name);
         b.appendChild(hint);
         b.addEventListener('mouseenter', function () {
-          if (active !== i) { active = i; render(); }
+          if (active !== i) { active = i; syncActive(false); }
         });
+        b.addEventListener('mousedown', function (e) { e.preventDefault(); });
         b.addEventListener('click', function () { item.run(); });
         li.appendChild(b);
         list.appendChild(li);
       });
+      syncActive(false);
     }
 
     function filter() {
@@ -849,6 +871,8 @@
     function close() {
       if (root.hidden) return;
       root.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
       document.body.classList.remove('is-locked');
       if (lastFocus && lastFocus.focus) lastFocus.focus();
       else if (openBtn) openBtn.focus();
@@ -861,10 +885,10 @@
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        if (current.length) { active = Math.min(active + 1, current.length - 1); render(); }
+        if (current.length) { active = Math.min(active + 1, current.length - 1); syncActive(true); }
       } else if (e.key === 'ArrowUp') {
         e.preventDefault();
-        if (current.length) { active = Math.max(active - 1, 0); render(); }
+        if (current.length) { active = Math.max(active - 1, 0); syncActive(true); }
       } else if (e.key === 'Enter') {
         e.preventDefault();
         if (current[active]) current[active].run();
@@ -885,11 +909,8 @@
       } else if (e.key === 'Escape' && !root.hidden) {
         close();
       } else if (e.key === 'Tab' && !root.hidden) {
-        var panel = root.querySelector('.palette__panel');
-        if (panel && !panel.contains(document.activeElement)) {
-          e.preventDefault();
-          input.focus();
-        }
+        e.preventDefault();
+        input.focus();
       }
     });
 
