@@ -31,13 +31,6 @@ A **paper theme** (masthead toggle, persisted in `localStorage`) inverts the sam
 bone-on-ink for readers who prefer it light. `prefers-color-scheme` is intentionally not
 auto-applied — the dossier opens dark, by design.
 
-Reference direction was gathered with the
-[Awwwards MCP](https://github.com/INSANE0777/Awwwards-mcp) server by INSANE0777
-(`search_sites` / `get_site_details` / `create_design_brief`): clean, minimal portfolio
-references (e.g. Siman Li, The Lonely Pixel, kyh.io) translated into this dossier system —
-live readouts in the hero, a spotlight that follows the pointer on work cards, and one
-clear action per section. No reference code, assets or copy were used.
-
 ## Structure
 
 Single page, seven numbered sections:
